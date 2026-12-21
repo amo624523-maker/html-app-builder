@@ -1,88 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HTML App Builder</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1120;color:#fff;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:25px 0}
-.logo{width:75px;height:75px;border-radius:22px;background:linear-gradient(135deg,#7357ff,#16b9e8);display:grid;place-items:center;margin:auto;font-size:35px;font-weight:bold}
-h1{font-size:25px;margin-bottom:8px}
-p{color:#9ca9bd}
-.card{max-width:520px;margin:15px auto;background:#151f32;border:1px solid #283750;border-radius:18px;padding:20px}
-label{display:block;margin:17px 0 8px;font-weight:bold}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #34445d;background:#0c1525;color:white}
-.upload{border:2px dashed #52698b;padding:22px;text-align:center;border-radius:12px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#7257ff,#168edc);color:white;font-size:17px;font-weight:bold;margin-top:20px}
-#preview{width:75px;height:75px;object-fit:cover;border-radius:16px;display:none;margin:12px auto}
-#status{color:#55d6a5;text-align:center}
-footer{text-align:center;color:#718096;margin:30px}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">A</div>
-<h1>HTML App Builder</h1>
-<p>حوّل موقع HTML إلى تطبيق Android</p>
-</header>
-
-<main class="card">
-<h2>إنشاء تطبيق جديد</h2>
-
-<label>اسم التطبيق</label>
-<input id="appName" placeholder="مثال: تطبيقي">
-
-<label>رقم الإصدار</label>
-<input id="version" value="1.0.0">
-
-<label>أيقونة التطبيق</label>
-<div class="upload">
-<input id="icon" type="file" accept="image/png,image/jpeg,image/webp">
-<img id="preview">
-<p>اختر صورة من هاتفك</p>
-</div>
-
-<label>ملف الموقع HTML أو ZIP</label>
-<div class="upload">
-<input id="htmlFile" type="file" accept=".html,.htm,.zip">
-<p>ارفع ملف موقعك</p>
-</div>
-
-<button id="build">إنشاء تطبيق APK</button>
-<p id="status">جاهز لاستقبال ملفاتك</p>
-</main>
-
-<footer>HTML App Builder © 2026</footer>
-
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#eef2ff;font-family:system-ui,Tahoma,Arial}
+main{max-width:680px;margin:32px auto;padding:18px}.card{background:#151d33;border:1px solid #293653;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0005}
+h1{margin:0 0 8px;font-size:28px}p{color:#aebbd5;line-height:1.7}.field{margin:18px 0}label{display:block;margin-bottom:8px;font-weight:700}
+input{width:100%;padding:13px;border-radius:11px;border:1px solid #405071;background:#0e1629;color:white;font-size:16px}
+input[type=file]{padding:10px}.hint{font-size:13px;color:#9aabc9}.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#3978f6;color:white;font-size:17px;font-weight:800;margin-top:12px}
+.btn:disabled{opacity:.5}.status{margin-top:18px;padding:14px;border-radius:12px;background:#0d172b;white-space:pre-wrap;line-height:1.7}
+a{color:#8db6ff}.small{font-size:12px;color:#91a0bc;margin-top:20px}
+</style></head>
+<body><main><section class="card">
+<h1>📱 HTML App Builder</h1><p>حوّل ملفات موقعك إلى تطبيق Android بصيغة APK. ارفع ملف HTML أو ZIP يحتوي موقعك، ثم ابدأ البناء السحابي.</p>
+<form id="form">
+<div class="field"><label>ملف الموقع (HTML أو ZIP)</label><input id="site" name="site" type="file" accept=".html,.htm,.zip" required><div class="hint">إذا كان الموقع يحتوي صوراً وملفات CSS وJavaScript، ارفعه كملف ZIP ويجب أن يحتوي index.html.</div></div>
+<div class="field"><label>اسم التطبيق</label><input id="appName" name="appName" maxlength="40" value="My HTML App" required></div>
+<div class="field"><label>معرّف التطبيق (Package ID)</label><input id="appId" name="appId" value="com.example.myhtmlapp" required><div class="hint">مثال: com.yourname.game — استخدم أحرفاً إنجليزية ونقاطاً فقط.</div></div>
+<div class="field"><label>الإصدار</label><input id="version" name="version" value="1.0.0" pattern="[0-9]+\\.[0-9]+\\.[0-9]+" required></div>
+<div class="field"><label>أيقونة التطبيق (اختياري PNG أو JPG)</label><input id="icon" name="icon" type="file" accept="image/png,image/jpeg"></div>
+<button class="btn" id="submit" type="submit">إنشاء APK</button>
+</form><div id="status" class="status">جاهز لاستقبال ملفاتك.</div>
+<div class="small">هذا الموقع خاص. لا تشارك رابط الإدارة أو بيانات الدخول. البناء قد يستغرق عدة دقائق.</div>
+</section></main>
 <script>
-const icon=document.getElementById('icon');
-icon.addEventListener('change',()=>{
- const file=icon.files[0];
- if(file){
-  const img=document.getElementById('preview');
-  img.src=URL.createObjectURL(file);
-  img.style.display='block';
- }
+const form=document.querySelector('#form'),statusBox=document.querySelector('#status'),button=document.querySelector('#submit');
+const appIdPattern=/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*){2,}$/;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const site=document.querySelector('#site').files[0],icon=document.querySelector('#icon').files[0];
+ const appName=document.querySelector('#appName').value.trim(),appId=document.querySelector('#appId').value.trim(),version=document.querySelector('#version').value.trim();
+ if(!site)return;
+ if(!appIdPattern.test(appId)){statusBox.textContent='معرّف التطبيق غير صحيح. مثال: com.example.mygame';return;}
+ if(!/^\d+\.\d+\.\d+$/.test(version)){statusBox.textContent='اكتب الإصدار بهذا الشكل: 1.0.0';return;}
+ if(site.size>20*1024*1024){statusBox.textContent='حجم الملف أكبر من 20 ميغابايت.';return;}
+ const data=new FormData();data.append('site',site);if(icon)data.append('icon',icon);data.append('appName',appName);data.append('appId',appId);data.append('version',version);
+ button.disabled=true;statusBox.textContent='جارٍ رفع الملفات وبدء البناء...';
+ try{
+  const res=await fetch('/api/build',{method:'POST',body:data});
+  const result=await res.json();if(!res.ok)throw new Error(result.error||'تعذر بدء البناء');
+  const id=result.id;statusBox.textContent='تم استلام الملفات. رقم البناء: '+id+'\nجارٍ تجهيز تطبيق Android...';
+  for(let i=0;i<120;i++){
+   await sleep(5000);
+   const sr=await fetch('/api/status/'+encodeURIComponent(id));const s=await sr.json();
+   statusBox.textContent='حالة البناء: '+(s.status||'قيد الانتظار')+'\n'+(s.message||'يرجى الانتظار...')+'\nرقم البناء: '+id;
+   if(s.status==='success'){statusBox.innerHTML='اكتمل بناء التطبيق بنجاح!<br><a href="/api/download/'+encodeURIComponent(id)+'">تنزيل ملف APK</a>';break;}
+   if(s.status==='failed'){statusBox.textContent='فشل البناء: '+(s.message||'راجع إعدادات المشروع وسجل GitHub Actions');break;}
+  }
+ }catch(err){statusBox.textContent='حدث خطأ: '+err.message;}
+ finally{button.disabled=false;}
 });
-
-document.getElementById('build').addEventListener('click',()=>{
- const name=document.getElementById('appName').value.trim();
- const version=document.getElementById('version').value.trim();
- const html=document.getElementById('htmlFile').files[0];
- const image=icon.files[0];
- const status=document.getElementById('status');
-
- if(!name||!version||!html||!image){
-  status.textContent='يرجى إدخال الاسم والإصدار واختيار الأيقونة وملف HTML أو ZIP';
-  status.style.color='#ff9b8f';
-  return;
- }
- status.textContent='تم اختيار الملفات بنجاح. نظام بناء APK لم يتم ربطه بعد.';
- status.style.color='#55d6a5';
-});
-</script>
-</body>
-</html>
+</script></body></html>
